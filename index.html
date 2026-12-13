@@ -1,0 +1,241 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#4b246d">
+  <meta name="description" content="Catálogo académico del Instituto Superior Marie Langer. Formación con sentido social, ética, crítica y transformadora.">
+  <title>Catálogo | Instituto Superior Marie Langer</title>
+  <style>
+    :root{
+      --violet:#4b246d; --violet-2:#673b87; --lilac:#eee5f5;
+      --lilac-2:#d9c5e8; --gold:#c5a45b; --ink:#30283a;
+      --muted:#716879; --paper:#fff; --bg:#faf8fc; --wsp:#25d366; --wsp-2:#1da851;
+      --shadow:0 16px 45px rgba(57,30,76,.11);
+    }
+    *{box-sizing:border-box}
+    html{scroll-behavior:smooth}
+    body{margin:0;background:var(--bg);color:var(--ink);font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;line-height:1.6}
+    ::selection{background:var(--violet);color:#fff}
+    ::-webkit-scrollbar{width:11px}
+    ::-webkit-scrollbar-track{background:var(--lilac)}
+    ::-webkit-scrollbar-thumb{background:linear-gradient(var(--violet-2),var(--violet));border-radius:8px}
+    a:focus-visible{outline:2px solid var(--gold);outline-offset:3px;border-radius:6px}
+    a{color:inherit}
+    .topbar{background:var(--violet);color:#fff;padding:12px 5%;font-size:.9rem;text-align:center;letter-spacing:.02em}
+    header{background:linear-gradient(125deg,#fff 0%,#f5eef9 100%);overflow:hidden;position:relative}
+    .orb{position:absolute;border-radius:50%;filter:blur(64px);pointer-events:none}
+    .orb-1{width:430px;height:430px;top:-130px;right:-90px;background:radial-gradient(circle,rgba(197,164,91,.34),transparent 70%);animation:drift 16s ease-in-out infinite}
+    .orb-2{width:380px;height:380px;bottom:-150px;left:-110px;background:radial-gradient(circle,rgba(143,104,169,.30),transparent 70%);animation:drift 20s ease-in-out infinite reverse}
+    @keyframes drift{0%,100%{transform:translate(0,0) scale(1)}50%{transform:translate(34px,26px) scale(1.07)}}
+    .nav{max-width:1160px;margin:auto;padding:22px 24px;display:flex;align-items:center;justify-content:space-between;gap:20px;position:relative;z-index:1}
+    .brand{display:flex;align-items:center;gap:13px;text-decoration:none}
+    .brand-mark{display:none}
+    .brand-name{font-family:Georgia,serif;font-weight:700;color:var(--violet);line-height:1.15}
+    .brand-name small{display:block;font:600 .68rem/1.4 system-ui,sans-serif;letter-spacing:.13em;text-transform:uppercase;color:var(--gold)}
+    nav{display:flex;gap:24px;align-items:center}
+    nav a{text-decoration:none;font-size:.94rem;font-weight:650;color:var(--violet);position:relative;transition:color .2s}
+    nav a::after{content:"";position:absolute;left:0;bottom:-5px;height:2px;width:0;background:var(--gold);border-radius:2px;transition:width .25s}
+    nav a:hover{color:var(--gold)}
+    nav a:hover::after{width:100%}
+    .hero{max-width:1160px;margin:auto;padding:66px 24px 82px;display:grid;grid-template-columns:1.1fr .9fr;align-items:center;gap:48px;position:relative;z-index:1}
+    .eyebrow{color:var(--gold);font-weight:800;text-transform:uppercase;letter-spacing:.16em;font-size:.75rem}
+    h1,h2,h3{font-family:Georgia,"Times New Roman",serif}
+    h1{font-size:clamp(2.6rem,5vw,4.6rem);line-height:1.04;color:var(--violet);margin:14px 0 20px;letter-spacing:-.035em;text-wrap:balance}
+    .hero p{font-size:1.12rem;color:#62576b;max-width:610px}
+    .hero-art{min-height:330px;border-radius:48% 48% 24px 24px;background:radial-gradient(circle at 70% 25%,#fff 0 8%,transparent 8.5%),linear-gradient(145deg,#d9c5e8,#8f68a9 58%,#4b246d);position:relative;box-shadow:var(--shadow);display:grid;place-items:center;padding:32px;animation:float 7s ease-in-out infinite}
+    @keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-12px)}}
+    .hero-art:before,.hero-art:after{content:"";position:absolute;border:1px solid rgba(255,255,255,.55);border-radius:50%;width:220px;height:220px}
+    .hero-art:after{width:270px;height:270px}
+    .hero-quote{position:relative;z-index:1;text-align:center;color:#fff;font-family:Georgia,serif;font-size:1.6rem;max-width:290px}
+    .hero-quote span{display:block;color:#f1d99d;font:700 .72rem system-ui,sans-serif;letter-spacing:.14em;text-transform:uppercase;margin-top:18px}
+    .btn{display:inline-flex;align-items:center;justify-content:center;gap:9px;background:linear-gradient(135deg,var(--violet) 0%,var(--violet-2) 100%);color:#fff;text-decoration:none;padding:14px 24px;border-radius:999px;font-weight:750;margin-top:18px;box-shadow:0 10px 24px rgba(75,36,109,.22);transition:transform .25s,box-shadow .25s}
+    .btn:hover{transform:translateY(-3px);box-shadow:0 16px 32px rgba(75,36,109,.32)}
+    .btn:active{transform:translateY(-1px) scale(.98)}
+    .btn .ico{width:19px;height:19px;flex:none}
+    .btn-wsp{background:linear-gradient(135deg,#2fd06b 0%,var(--wsp-2) 100%);box-shadow:0 10px 24px rgba(37,211,102,.3)}
+    .btn-wsp:hover{box-shadow:0 16px 32px rgba(37,211,102,.42)}
+    .btn-outline{background:transparent;color:var(--violet);border:1.5px solid var(--violet);box-shadow:none;margin-left:8px}
+    .btn-outline:hover{background:var(--violet);color:#fff}
+    section{padding:76px 24px}
+    .wrap{max-width:1160px;margin:auto}
+    .section-head{text-align:center;max-width:720px;margin:0 auto 38px}
+    .section-head h2{font-size:clamp(2rem,3vw,2.8rem);color:var(--violet);margin:8px 0 12px}
+    .section-head p{color:var(--muted);margin:0}
+    .cards{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+    .card{background:#fff;border:1px solid rgba(75,36,109,.08);border-radius:24px;overflow:hidden;box-shadow:0 18px 50px rgba(57,30,76,.12);display:flex;flex-direction:column;transition:transform .3s ease,box-shadow .3s ease}
+    .card:hover{transform:translateY(-7px);box-shadow:0 28px 62px rgba(57,30,76,.19)}
+    .card-art{height:210px;overflow:hidden;background:#eee5f5}.card-art img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .55s ease}
+    .card:hover .card-art img{transform:scale(1.07)}
+    
+    
+    
+    .card-body{padding:24px;display:flex;flex-direction:column;flex:1}
+    .tag{font-size:.72rem;letter-spacing:.12em;text-transform:uppercase;color:#9a7a39;font-weight:800}
+    .card h3{font-size:1.55rem;color:var(--violet);line-height:1.2;margin:9px 0}
+    .card p{color:var(--muted);margin:0 0 18px}
+    .card .btn{margin-top:auto;align-self:stretch}.details{padding-left:19px;margin:0 0 18px;color:var(--muted);font-size:.92rem}.details li{margin:6px 0}.details li::marker{color:var(--gold)}.details strong{color:var(--violet)}
+    .about{background:var(--lilac)}
+    .about-inner{display:grid;grid-template-columns:.8fr 1.2fr;gap:48px;align-items:center}
+    .seal{background:var(--violet);color:#fff;border-radius:28px;padding:38px;text-align:center;box-shadow:var(--shadow)}
+    .seal strong{font:700 3.2rem Georgia,serif;color:#e9d49a;display:block}
+    .seal span{font-size:.78rem;text-transform:uppercase;letter-spacing:.14em}
+    .about h2{font-size:2.35rem;color:var(--violet);margin:0 0 14px}
+    .about p{color:#5f5368}
+    .contact{background:linear-gradient(135deg,#4b246d,#684187);color:#fff;text-align:center}
+    .contact h2{font-size:2.5rem;margin:0 0 10px}
+    .contact p{color:#eee4f5;max-width:620px;margin:0 auto}
+    .contact .btn{background:#fff;color:var(--violet)}
+    .contact .btn-wsp{background:linear-gradient(135deg,#2fd06b 0%,var(--wsp-2) 100%);color:#fff;box-shadow:0 12px 28px rgba(0,0,0,.22)}
+    .contact .btn-wsp:hover{box-shadow:0 18px 36px rgba(0,0,0,.3)}
+    .contact .btn-outline{background:transparent;color:#fff;border-color:#fff}
+    .contact .btn-outline:hover{background:#fff;color:var(--violet)}
+    footer{background:#29163a;color:#e8dff0;text-align:center;padding:25px 20px;font-size:.88rem}
+    footer strong{color:#e7cf8f}
+    .reveal{opacity:0;transform:translateY(28px);transition:opacity .7s ease,transform .7s ease}
+    .reveal.in{opacity:1;transform:none}
+    @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.reveal{opacity:1;transform:none}}
+    @media(max-width:800px){
+      .nav{flex-direction:column}
+      nav{gap:16px;flex-wrap:wrap;justify-content:center}
+      .hero{grid-template-columns:1fr;padding-top:44px;gap:32px}
+      .hero-art{min-height:260px}
+      .cards{grid-template-columns:1fr;max-width:560px;margin:auto}
+      .about-inner{grid-template-columns:1fr;gap:28px}
+      section{padding:58px 20px}
+      .btn-outline{margin-left:0}
+    }
+    @media(max-width:420px){.brand-name{font-size:.92rem}.hero{padding-left:19px;padding-right:19px}.hero-art{min-height:220px}}
+  </style>
+</head>
+<body>
+  <svg style="display:none" aria-hidden="true"><symbol id="ic-wsp" viewBox="0 0 24 24"><path fill="currentColor" d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.297-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a11.617 11.617 0 0 1-7.34-2.359l-.26-.197-.26.148a11.56 11.56 0 0 1-3.11.876l.148-.882a11.36 11.36 0 0 0 3.053-.848l.362-.173-.297-.223C4.283 16.736 3.15 14.596 3.15 12.243c0-4.932 4.01-8.943 8.944-8.943 4.933 0 8.943 4.011 8.943 8.943 0 4.932-4.01 8.943-8.944 8.943m7.646-16.362C18.29 2.24 14.926.703 11.3.703c-6.25 0-11.33 5.08-11.33 11.33 0 1.995.525 3.945 1.524 5.663L0 24l6.465-1.69a11.32 11.32 0 0 0 5.43 1.384h.005c6.25 0 11.33-5.081 11.33-11.331 0-3.026-1.18-5.869-3.32-8.005"/></symbol></svg>
+  <div class="topbar">Formación con sentido social, ética, crítica y transformadora</div>
+  <header id="inicio">
+    <div class="orb orb-1" aria-hidden="true"></div>
+    <div class="orb orb-2" aria-hidden="true"></div>
+    <div class="nav">
+      <a class="brand" href="#inicio" aria-label="Instituto Superior Marie Langer, inicio">
+        <img src="imagenes/logo-instituto-marie-langer.png" alt="Instituto Superior Marie Langer" style="width:min(390px,72vw);height:auto;max-height:92px;object-fit:contain">
+      </a>
+      <nav aria-label="Navegación principal">
+        <a href="#propuestas">Propuestas</a>
+        <a href="#instituto">El Instituto</a>
+        <a href="#contacto">Contacto</a>
+      </nav>
+    </div>
+    <div class="hero wrap">
+      <div>
+        <div class="eyebrow">Aprender · Reflexionar · Transformar</div>
+        <h1>Formaciones para comprender y transformar la realidad.</h1>
+        <p>Te damos la bienvenida al catálogo académico del Instituto Superior Marie Langer. Conocé nuestras propuestas de formación y encontrá la que mejor acompañe tu recorrido.</p>
+        <a class="btn" href="#propuestas">Explorar propuestas <span aria-hidden="true">↓</span></a>
+        <a class="btn btn-wsp" href="#contacto"><svg class="ico" aria-hidden="true"><use href="#ic-wsp"/></svg>Consultar por WhatsApp</a>
+      </div>
+      <div class="hero-art" aria-label="Diseño institucional en tonos violetas y dorados">
+        <div class="hero-quote">El conocimiento cobra sentido cuando se construye con otros.<span>Instituto Superior Marie Langer</span></div>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section id="propuestas">
+      <div class="wrap">
+        <div class="section-head">
+          <div class="eyebrow">Catálogo académico</div>
+          <h2>Nuestras propuestas</h2>
+          <p>Conocé las áreas de formación del Instituto. Escribinos para recibir información sobre contenidos, modalidad, fechas e inscripción.</p>
+        </div>
+        <div class="cards">
+          <article class="card">
+            <div class="card-art"><img src="imagenes/psicologia-social.jpg" alt="Encuentro grupal de Psicología Social"></div>
+            <div class="card-body">
+              <div class="tag">Formación</div>
+              <h3>Psicología Social</h3>
+              <p>Formación orientada a comprender los vínculos, los grupos y las dinámicas sociales. Promueve el pensamiento crítico y brinda herramientas para intervenir en diferentes ámbitos de la realidad social.</p>
+              <ul class="details">
+                <li><strong>Duración:</strong> 3 años (marzo a diciembre).</li>
+                <li><strong>Frecuencia:</strong> un encuentro semanal de 3 horas.</li>
+                <li><strong>Modalidad:</strong> teórico-vivencial, con prácticas progresivas de observación y coordinación.</li>
+                <li><strong>Organización:</strong> formación teórica, Grupo Operativo semanal y Aula Taller mensual.</li>
+              </ul>
+              <a class="btn btn-wsp" target="_blank" rel="noopener" href="https://wa.me/5493424221722?text=Hola%2C%20quisiera%20recibir%20informaci%C3%B3n%20sobre%20Psicolog%C3%ADa%20Social."><svg class="ico" aria-hidden="true"><use href="#ic-wsp"/></svg>Consultar por WhatsApp</a>
+            </div>
+          </article>
+          <article class="card">
+            <div class="card-art"><img src="imagenes/consultoria-psicologica.jpg" alt="Espacio de consulta y acompañamiento psicológico"></div>
+            <div class="card-body">
+              <div class="tag">Formación</div>
+              <h3>Consultoría Psicológica</h3>
+              <p>Formación centrada en la escucha, la comunicación y el acompañamiento de personas en distintas situaciones de la vida. Brinda herramientas para facilitar procesos de orientación y desarrollo personal.</p>
+              <a class="btn btn-wsp" target="_blank" rel="noopener" href="https://wa.me/5493424221722?text=Hola%2C%20quisiera%20recibir%20informaci%C3%B3n%20sobre%20Consultor%C3%ADa%20Psicol%C3%B3gica."><svg class="ico" aria-hidden="true"><use href="#ic-wsp"/></svg>Consultar por WhatsApp</a>
+            </div>
+          </article>
+          <article class="card">
+            <div class="card-art"><img src="imagenes/arteterapia.jpg" alt="Taller de expresión artística"></div>
+            <div class="card-body">
+              <div class="tag">Formación</div>
+              <h3>Arteterapia</h3>
+              <p>Una propuesta que integra el arte y la expresión creativa como recursos para la exploración personal, la comunicación y el desarrollo de experiencias individuales y grupales.</p>
+              <a class="btn btn-wsp" target="_blank" rel="noopener" href="https://wa.me/5493424221722?text=Hola%2C%20quisiera%20recibir%20informaci%C3%B3n%20sobre%20Arteterapia."><svg class="ico" aria-hidden="true"><use href="#ic-wsp"/></svg>Consultar por WhatsApp</a>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="about" id="instituto">
+      <div class="wrap about-inner">
+        <div class="seal"><strong>ML</strong><span>Instituto Superior<br>Marie Langer</span></div>
+        <div>
+          <div class="eyebrow">Nuestra identidad</div>
+          <h2>Formación con compromiso social</h2>
+          <p>El Instituto Superior Marie Langer promueve espacios de formación, reflexión y construcción colectiva de conocimientos, desde una perspectiva ética, crítica y comprometida con la transformación social.</p>
+          <p>Nuestras propuestas están dirigidas a estudiantes de Argentina y de otros países, con el propósito de acercar experiencias de aprendizaje significativas y accesibles.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="contact" id="contacto">
+      <div class="wrap">
+        <div class="eyebrow" style="color:#e8d49b">Estamos para acompañarte</div>
+        <h2>¿Querés más información?</h2>
+        <p>Escribinos por WhatsApp y contanos qué propuesta te interesa. Te orientaremos sobre la cursada y los pasos para inscribirte.</p>
+        <a class="btn btn-wsp" target="_blank" rel="noopener" href="https://wa.me/5493424221722?text=Hola%2C%20quiero%20recibir%20informaci%C3%B3n%20sobre%20las%20propuestas%20del%20Instituto%20Superior%20Marie%20Langer."><svg class="ico" aria-hidden="true"><use href="#ic-wsp"/></svg>Contactar por WhatsApp</a>
+        <a class="btn btn-outline" href="mailto:i.s.marielanger@gmail.com">Enviar un correo</a>
+      </div>
+    </section>
+  </main>
+  <footer>
+    <strong>Instituto Superior Marie Langer</strong><br>
+    Formación con sentido social, ética, crítica y transformadora<br>
+    <span>Contacto: i.s.marielanger@gmail.com</span>
+  </footer>
+  <script>
+    (function(){
+      var io=new IntersectionObserver(function(entries){
+        entries.forEach(function(e){
+          if(!e.isIntersecting) return;
+          var el=e.target;
+          el.classList.add('in');
+          io.unobserve(el);
+          var done=function(){
+            el.classList.remove('reveal','in');
+            el.style.transitionDelay='';
+            el.removeEventListener('transitionend',done);
+          };
+          el.addEventListener('transitionend',done);
+          setTimeout(done,1400);
+        });
+      },{threshold:.12,rootMargin:'0px 0px -40px 0px'});
+      document.querySelectorAll('.card,.section-head,.seal,.about-inner > div:not(.seal),.contact .wrap > *').forEach(function(el){
+        el.classList.add('reveal');
+        if(el.classList.contains('card')){
+          el.style.transitionDelay=(Array.prototype.indexOf.call(el.parentNode.children,el)*110)+'ms';
+        }
+        io.observe(el);
+      });
+    })();
+  </script>
+</body>
+</html>
